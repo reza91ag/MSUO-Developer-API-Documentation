@@ -1,0 +1,73 @@
+name: Correct documentation PDF
+on:
+  push:
+    paths:
+      - '.github/workflows/correct-documentation.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  correct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pymupdf
+      - run: |
+          python - <<'PY'
+          import pymupdf as f
+          import subprocess
+          path="MSUO-Developer-API.pdf"
+          d=f.open(path)
+          old="Data, native CRUD, evaluation, arithmetic, and MsuoTable"
+          new="Data native deep CRUD, shallow table CRUD, version, and arithmetics."
+          p=d[0]
+          spans=[s for b in p.get_text("dict")["blocks"] if "lines" in b for l in b["lines"] for s in l["spans"]]
+          edits=[]
+          for s in spans:
+              t=s["text"]
+              if t==old or t.startswith("MSUO™ —"):
+                  n=new if t==old else t.replace(" —","",1)
+                  edits.append((s,n))
+          assert len(edits)==3, edits
+          for s,n in edits:
+              p.add_redact_annot(f.Rect(s["bbox"]),fill=False)
+          p.apply_redactions(images=0,graphics=0)
+          for i,(s,n) in enumerate(edits):
+              fontpath=subprocess.check_output(["fc-match","-f","%{file}",s["font"].replace("-Regular","").replace("-Italic",":style=Italic")]).decode()
+              font=f.Font(fontfile=fontpath)
+              r=f.Rect(s["bbox"])
+              w=font.text_length(n,fontsize=s["size"])
+              x=(r.x0+r.x1-w)/2 if s["size"]!=9 or s["text"]==old else r.x1-w
+              color=tuple(((s["color"]>>shift)&255)/255 for shift in (16,8,0))
+              p.insert_text((x,s["origin"][1]),n,fontsize=s["size"],fontname="Fix"+str(i),fontfile=fontpath,color=color)
+          d.save("corrected.pdf",garbage=4,deflate=True)
+          d.close()
+          a=f.open(path); b=f.open("corrected.pdf")
+          assert len(a)==len(b)
+          assert new in b[0].get_text()
+          assert old not in b[0].get_text()
+          assert "MSUO™ —" not in b[0].get_text()
+          for i in range(1,len(a)):
+              assert a[i].get_text()==b[i].get_text()
+              assert a[i].get_pixmap().samples==b[i].get_pixmap().samples
+          print(b[0].get_text())
+          a.close();b.close()
+          import os
+          os.replace("corrected.pdf",path)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MSUO-Developer-API.pdf
+          git commit -m "Correct developer API reference cover"
+          git push
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir -p /tmp/msuo-pages
+          cp index.html MSUO-Developer-API.pdf msuo-logo.svg CNAME robots.txt sitemap.xml /tmp/msuo-pages/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/msuo-pages
+      - uses: actions/deploy-pages@v4
