@@ -1,0 +1,54 @@
+name: Fix evaluation wording
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-evaluation.yml'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pymupdf
+      - run: |
+          python - <<'PY'
+          import pymupdf as f, subprocess, os
+          path="MSUO-Developer-API.pdf"
+          d=f.open(path); p=d[0]
+          old="Data native deep CRUD, shallow table CRUD, version, and arithmetics."
+          new="Data native deep CRUD, shallow table CRUD, evaluation, and arithmetics."
+          s=next(s for b in p.get_text("dict")["blocks"] if "lines" in b for l in b["lines"] for s in l["spans"] if s["text"]==old)
+          fontpath=subprocess.check_output(["fc-match","-f","%{file}","Noto Serif:style=Italic"]).decode()
+          font=f.Font(fontfile=fontpath)
+          r=f.Rect(s["bbox"])
+          p.add_redact_annot(r,fill=False)
+          p.apply_redactions(images=0,graphics=0)
+          p.insert_text(((p.rect.width-font.text_length(new,fontsize=9))/2,s["origin"][1]),new,fontsize=9,fontname="EvaluationFix",fontfile=fontpath)
+          d.save("fixed.pdf",garbage=4,deflate=True);d.close()
+          a=f.open(path);b=f.open("fixed.pdf")
+          assert new in b[0].get_text()
+          assert old not in b[0].get_text()
+          assert len(a)==len(b)
+          for i in range(1,len(a)):
+              assert a[i].get_pixmap().samples==b[i].get_pixmap().samples
+          a.close();b.close();os.replace("fixed.pdf",path)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MSUO-Developer-API.pdf
+          git commit -m "Use evaluation in API cover"
+          git push
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir -p /tmp/msuo-pages
+          cp index.html MSUO-Developer-API.pdf msuo-logo.svg CNAME robots.txt sitemap.xml /tmp/msuo-pages/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/msuo-pages
+      - uses: actions/deploy-pages@v4
