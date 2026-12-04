@@ -1,0 +1,24 @@
+name: Inspect documentation PDF
+on:
+  push:
+    paths:
+      - '.github/workflows/inspect-documentation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pymupdf
+      - run: |
+          python - <<'PY'
+          import fitz
+          d=fitz.open("MSUO-Developer-API.pdf")
+          print(d[0].get_text())
+          for b in d[0].get_text("dict")["blocks"]:
+              if "lines" in b:
+                  for l in b["lines"]:
+                      print([(s["text"],s["bbox"],s["font"],s["size"],s["color"]) for s in l["spans"]])
+          PY
