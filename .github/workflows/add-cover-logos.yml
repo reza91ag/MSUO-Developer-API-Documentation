@@ -1,0 +1,50 @@
+name: Add side-by-side logos to API cover
+on:
+  push:
+    paths:
+      - '.github/workflows/add-cover-logos.yml'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pymupdf
+      - name: Add vector logos and verify other pages unchanged
+        run: |
+          python - <<'PY'
+          import pymupdf as f, os
+          path="MSUO-Developer-API.pdf"
+          d=f.open(path);p=d[0]
+          p.draw_rect(f.Rect(85,300,385,390),color=None,fill=(0.047,0.059,0.078),overlay=True)
+          for svg,rect in [("assets/sky-digital-dreams-logo.svg",f.Rect(101,316,369,374)),("assets/msuo-logo-dark-blue.svg",f.Rect(421,300,520,390))]:
+              v=f.open(svg); art=f.open("pdf",v.convert_to_pdf())
+              p.show_pdf_page(rect,art,0,keep_proportion=True)
+              art.close();v.close()
+          d.save("logos.pdf",garbage=4,deflate=True);d.close()
+          a=f.open(path);b=f.open("logos.pdf")
+          assert len(a)==len(b)
+          assert a[0].get_text()==b[0].get_text()
+          for i in range(1,len(a)):
+              assert a[i].get_pixmap().samples==b[i].get_pixmap().samples
+          a.close();b.close();os.replace("logos.pdf",path)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MSUO-Developer-API.pdf
+          git commit -m "Add Sky Digital Dreams and MSUO vector logos to cover"
+          git push
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir -p /tmp/msuo-pages
+          cp index.html MSUO-Developer-API.pdf msuo-logo.svg CNAME robots.txt sitemap.xml /tmp/msuo-pages/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/msuo-pages
+      - uses: actions/deploy-pages@v4
