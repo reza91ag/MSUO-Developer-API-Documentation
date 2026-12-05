@@ -21,7 +21,8 @@ jobs:
           import pymupdf as f, os
           path="MSUO-Developer-API.pdf"
           d=f.open(path);p=d[0]
-          p.draw_rect(f.Rect(85,300,385,390),color=None,fill=(0.047,0.059,0.078),overlay=True)
+          p.add_redact_annot(f.Rect(84,299,521,391),fill=False)
+          p.apply_redactions(images=0,graphics=2)
           for svg,rect in [("assets/sky-digital-dreams-logo.svg",f.Rect(101,316,369,374)),("assets/msuo-logo-dark-blue.svg",f.Rect(421,300,520,390))]:
               v=f.open(svg); art=f.open("pdf",v.convert_to_pdf())
               p.show_pdf_page(rect,art,0,keep_proportion=True)
@@ -38,7 +39,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add MSUO-Developer-API.pdf
-          git commit -m "Add Sky Digital Dreams and MSUO vector logos to cover"
+          git commit -m "Remove dark backdrop from Sky Digital Dreams cover logo"
           git push
       - uses: actions/configure-pages@v5
       - run: |
