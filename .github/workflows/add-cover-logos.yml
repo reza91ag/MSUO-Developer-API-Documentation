@@ -1,4 +1,4 @@
-name: Add side-by-side logos to API cover
+name: Remove logos from API cover
 on:
   push:
     paths:
@@ -23,10 +23,6 @@ jobs:
           d=f.open(path);p=d[0]
           p.add_redact_annot(f.Rect(84,299,521,391),fill=False)
           p.apply_redactions(images=0,graphics=2)
-          for svg,rect in [("assets/sky-digital-dreams-logo.svg",f.Rect(101,316,369,374)),("assets/msuo-logo-dark-blue.svg",f.Rect(421,300,520,390))]:
-              v=f.open(svg); art=f.open("pdf",v.convert_to_pdf())
-              p.show_pdf_page(rect,art,0,keep_proportion=True)
-              art.close();v.close()
           d.save("logos.pdf",garbage=4,deflate=True);d.close()
           a=f.open(path);b=f.open("logos.pdf")
           assert len(a)==len(b)
@@ -39,7 +35,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add MSUO-Developer-API.pdf
-          git commit -m "Remove dark backdrop from Sky Digital Dreams cover logo"
+          git commit -m "Remove both logos from documentation cover"
           git push
       - uses: actions/configure-pages@v5
       - run: |
