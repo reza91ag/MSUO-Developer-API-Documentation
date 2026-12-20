@@ -1,5 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://docs.msuo-runtime.io/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/02-contents-and-architectural-overview/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/03-public-class-relationships/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/04-data-node-model-and-constructors/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/05-constructors-direct-access-and-search/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/06-findvalue-getleaf-and-cloning/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/07-native-recursive-dup-crud/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/08-native-eval-and-dup-arithmetic/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/09-arithmetic-filter-and-msuotable/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/10-msuotable-sorting-sum-and-evaluation/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/11-filtering-results-and-mutation-rules/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/12-capability-matrix-examples-and-dependencies/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/13-data-public-api-contracts/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/14-data-constructors-ack-set-and-get/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/15-findvalue-getleaf-and-getbytype/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/16-propagatecontext-clone-and-read/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/17-data-add-remove-and-eval/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/18-data-evalcolumn-and-child-delegates/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/19-data-arithmatic-public-api/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/20-arithmetic-multiply-divide-and-msuotable/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/21-msuotable-removechild-and-sorting/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/22-msuotable-sum-eval-and-replacerow/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/23-msuotable-row-and-column-crud/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/24-msuotable-replacecolumn-replacecell-and-removecell/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/25-msuotable-evalrow-evalcolumn-and-evalcell/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/26-table-where-and-logicnode-api/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/27-logicnode-signing-discovery-and-routing/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/28-logicnode-dependency-and-logicpool/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/29-logicpool-registration-and-application-tree/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/30-component-metadata-and-orchestration/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/31-data-envelope-and-runtime-configuration/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/32-sanitized-configuration-shape/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/33-configuration-access-api/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/34-http-endpoints-and-ingress/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/35-http-deployment-endpoints/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/36-persistence-and-database-api/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/37-ingress-data-ancestry/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/38-dup-database-mapping-and-root-resolution/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/39-merge-write-persisttodb/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/40-hard-overwrite-hardpersisttodb/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/41-read-readfromdb/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/42-remove-removefromdb/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/43-persistence-patterns-and-configuration/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/44-persistence-end-to-end-examples/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/45-persistence-safeguards-and-developer-workflows/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/46-developer-workflow-examples/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/47-public-signature-inventory-data/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/48-signature-inventory-data-arithmatic/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/49-signature-inventory-msuotable/</loc></url>
+  <url><loc>https://docs.msuo-runtime.io/reference/50-signature-inventory-logicnode-and-logicpool/</loc></url>
   <url><loc>https://docs.msuo-runtime.io/MSUO-Developer-API.pdf</loc></url>
 </urlset>

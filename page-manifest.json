@@ -1,0 +1,252 @@
+[
+  {
+    "page": 1,
+    "title": "Complete Developer API Reference",
+    "url": "/"
+  },
+  {
+    "page": 2,
+    "title": "Contents and architectural overview",
+    "url": "/reference/02-contents-and-architectural-overview/"
+  },
+  {
+    "page": 3,
+    "title": "Public class relationships",
+    "url": "/reference/03-public-class-relationships/"
+  },
+  {
+    "page": 4,
+    "title": "Data node model and constructors",
+    "url": "/reference/04-data-node-model-and-constructors/"
+  },
+  {
+    "page": 5,
+    "title": "Constructors, direct access and search",
+    "url": "/reference/05-constructors-direct-access-and-search/"
+  },
+  {
+    "page": 6,
+    "title": "FindValue, GetLeaf and cloning",
+    "url": "/reference/06-findvalue-getleaf-and-cloning/"
+  },
+  {
+    "page": 7,
+    "title": "Native recursive DUP CRUD",
+    "url": "/reference/07-native-recursive-dup-crud/"
+  },
+  {
+    "page": 8,
+    "title": "Native Eval and DUP arithmetic",
+    "url": "/reference/08-native-eval-and-dup-arithmetic/"
+  },
+  {
+    "page": 9,
+    "title": "Arithmetic filter and MsuoTable",
+    "url": "/reference/09-arithmetic-filter-and-msuotable/"
+  },
+  {
+    "page": 10,
+    "title": "MsuoTable sorting, sum and evaluation",
+    "url": "/reference/10-msuotable-sorting-sum-and-evaluation/"
+  },
+  {
+    "page": 11,
+    "title": "Filtering, results and mutation rules",
+    "url": "/reference/11-filtering-results-and-mutation-rules/"
+  },
+  {
+    "page": 12,
+    "title": "Capability matrix, examples and dependencies",
+    "url": "/reference/12-capability-matrix-examples-and-dependencies/"
+  },
+  {
+    "page": 13,
+    "title": "Data public API contracts",
+    "url": "/reference/13-data-public-api-contracts/"
+  },
+  {
+    "page": 14,
+    "title": "Data constructors, Ack, Set and Get",
+    "url": "/reference/14-data-constructors-ack-set-and-get/"
+  },
+  {
+    "page": 15,
+    "title": "FindValue, GetLeaf and GetByType",
+    "url": "/reference/15-findvalue-getleaf-and-getbytype/"
+  },
+  {
+    "page": 16,
+    "title": "PropagateContext, Clone and Read",
+    "url": "/reference/16-propagatecontext-clone-and-read/"
+  },
+  {
+    "page": 17,
+    "title": "Data Add, Remove and Eval",
+    "url": "/reference/17-data-add-remove-and-eval/"
+  },
+  {
+    "page": 18,
+    "title": "Data EvalColumn and child delegates",
+    "url": "/reference/18-data-evalcolumn-and-child-delegates/"
+  },
+  {
+    "page": 19,
+    "title": "Data.Arithmatic public API",
+    "url": "/reference/19-data-arithmatic-public-api/"
+  },
+  {
+    "page": 20,
+    "title": "Arithmetic Multiply, Divide and MsuoTable",
+    "url": "/reference/20-arithmetic-multiply-divide-and-msuotable/"
+  },
+  {
+    "page": 21,
+    "title": "MsuoTable RemoveChild and sorting",
+    "url": "/reference/21-msuotable-removechild-and-sorting/"
+  },
+  {
+    "page": 22,
+    "title": "MsuoTable Sum, Eval and ReplaceRow",
+    "url": "/reference/22-msuotable-sum-eval-and-replacerow/"
+  },
+  {
+    "page": 23,
+    "title": "MsuoTable row and column CRUD",
+    "url": "/reference/23-msuotable-row-and-column-crud/"
+  },
+  {
+    "page": 24,
+    "title": "MsuoTable ReplaceColumn, ReplaceCell and RemoveCell",
+    "url": "/reference/24-msuotable-replacecolumn-replacecell-and-removecell/"
+  },
+  {
+    "page": 25,
+    "title": "MsuoTable EvalRow, EvalColumn and EvalCell",
+    "url": "/reference/25-msuotable-evalrow-evalcolumn-and-evalcell/"
+  },
+  {
+    "page": 26,
+    "title": "Table WHERE and LogicNode API",
+    "url": "/reference/26-table-where-and-logicnode-api/"
+  },
+  {
+    "page": 27,
+    "title": "LogicNode signing, discovery and routing",
+    "url": "/reference/27-logicnode-signing-discovery-and-routing/"
+  },
+  {
+    "page": 28,
+    "title": "LogicNode dependency and LogicPool",
+    "url": "/reference/28-logicnode-dependency-and-logicpool/"
+  },
+  {
+    "page": 29,
+    "title": "LogicPool registration and application tree",
+    "url": "/reference/29-logicpool-registration-and-application-tree/"
+  },
+  {
+    "page": 30,
+    "title": "Component, Metadata and orchestration",
+    "url": "/reference/30-component-metadata-and-orchestration/"
+  },
+  {
+    "page": 31,
+    "title": "Data envelope and runtime configuration",
+    "url": "/reference/31-data-envelope-and-runtime-configuration/"
+  },
+  {
+    "page": 32,
+    "title": "Sanitized configuration shape",
+    "url": "/reference/32-sanitized-configuration-shape/"
+  },
+  {
+    "page": 33,
+    "title": "Configuration access API",
+    "url": "/reference/33-configuration-access-api/"
+  },
+  {
+    "page": 34,
+    "title": "HTTP endpoints and ingress",
+    "url": "/reference/34-http-endpoints-and-ingress/"
+  },
+  {
+    "page": 35,
+    "title": "HTTP deployment endpoints",
+    "url": "/reference/35-http-deployment-endpoints/"
+  },
+  {
+    "page": 36,
+    "title": "Persistence and database API",
+    "url": "/reference/36-persistence-and-database-api/"
+  },
+  {
+    "page": 37,
+    "title": "Ingress Data ancestry",
+    "url": "/reference/37-ingress-data-ancestry/"
+  },
+  {
+    "page": 38,
+    "title": "DUP database mapping and root resolution",
+    "url": "/reference/38-dup-database-mapping-and-root-resolution/"
+  },
+  {
+    "page": 39,
+    "title": "Merge Write — PersistToDB",
+    "url": "/reference/39-merge-write-persisttodb/"
+  },
+  {
+    "page": 40,
+    "title": "Hard Overwrite — HardPersistToDB",
+    "url": "/reference/40-hard-overwrite-hardpersisttodb/"
+  },
+  {
+    "page": 41,
+    "title": "Read — ReadFromDB",
+    "url": "/reference/41-read-readfromdb/"
+  },
+  {
+    "page": 42,
+    "title": "Remove — RemoveFromDB",
+    "url": "/reference/42-remove-removefromdb/"
+  },
+  {
+    "page": 43,
+    "title": "Persistence patterns and configuration",
+    "url": "/reference/43-persistence-patterns-and-configuration/"
+  },
+  {
+    "page": 44,
+    "title": "Persistence end-to-end examples",
+    "url": "/reference/44-persistence-end-to-end-examples/"
+  },
+  {
+    "page": 45,
+    "title": "Persistence safeguards and developer workflows",
+    "url": "/reference/45-persistence-safeguards-and-developer-workflows/"
+  },
+  {
+    "page": 46,
+    "title": "Developer workflow examples",
+    "url": "/reference/46-developer-workflow-examples/"
+  },
+  {
+    "page": 47,
+    "title": "Public signature inventory: Data",
+    "url": "/reference/47-public-signature-inventory-data/"
+  },
+  {
+    "page": 48,
+    "title": "Signature inventory: Data.Arithmatic",
+    "url": "/reference/48-signature-inventory-data-arithmatic/"
+  },
+  {
+    "page": 49,
+    "title": "Signature inventory: MsuoTable",
+    "url": "/reference/49-signature-inventory-msuotable/"
+  },
+  {
+    "page": 50,
+    "title": "Signature inventory: LogicNode and LogicPool",
+    "url": "/reference/50-signature-inventory-logicnode-and-logicpool/"
+  }
+]
